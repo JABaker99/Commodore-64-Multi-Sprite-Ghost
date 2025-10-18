@@ -51,7 +51,7 @@ SetSpriteXLoop
         STA $FB
         INX
         INX
-        CPX #8
+        CPX #16
         BNE SetSpriteXLoop
 
         ; Set sprite Y positions (start at 50, move down by 20 each sprite)
@@ -66,7 +66,7 @@ SetSpriteYLoop
         STA $FC
         INX
         INX
-        CPX #8
+        CPX #16
         BNE SetSpriteYLoop
 
         ; === Enable all sprites ===

@@ -51,7 +51,7 @@
 00051  0844  85 FB                 STA $FB
 00052  0846  E8                    INX
 00053  0847  E8                    INX
-00054  0848  E0 08                 CPX #8
+00054  0848  E0 10                 CPX #16
 00055  084A  D0 F0                 BNE SETSPRITEXLOOP
 00056  084C             
 00057  084C                        ; SET SPRITE Y POSITIONS (START AT 50, MOVE DOWN BY 20 EACH SPRITE)
@@ -66,7 +66,7 @@
 00066  085A  85 FC                 STA $FC
 00067  085C  E8                    INX
 00068  085D  E8                    INX
-00069  085E  E0 08                 CPX #8
+00069  085E  E0 10                 CPX #16
 00070  0860  D0 F0                 BNE SETSPRITEYLOOP
 00071  0862             
 00072  0862                        ; === ENABLE ALL SPRITES ===
