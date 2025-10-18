@@ -1,0 +1,42 @@
+; do not delete this code; it is required to run the program.
+; 10 SYS (2064)
+
+*=$0801
+
+        BYTE    $0E, $08, $0A, $00, $9E, $20, $28,  $32, $30, $36, $34, $29, $00, $00, $00
+
+
+
+; program entrance
+*=$0810
+PROGRAM_START
+; start your code here        
+
+; do not write code past this line
+; the following rts instruction is required to exit the program
+        rts
+
+; pixel data for the ghost
+GHOST_DATA
+ BYTE $0, $0, $0
+ BYTE $1, $FF, $80
+ BYTE $7, $FF, $E0
+ BYTE $1F, $FF, $F8
+ BYTE $3F, $FF, $FC
+ BYTE $38, $7E, $1C
+ BYTE $30, $3C, $C
+ BYTE $30, $3C, $C
+ BYTE $70, $3C, $E
+ BYTE $78, $7E, $1E
+ BYTE $7F, $FF, $FE
+ BYTE $7F, $FF, $FE
+ BYTE $7F, $FF, $FE
+ BYTE $7F, $FF, $FE
+ BYTE $7F, $FF, $FE
+ BYTE $7E, $7E, $7E
+ BYTE $7E, $7E, $7E
+ BYTE $3C, $3C, $3C
+ BYTE $3C, $3C, $3C
+ BYTE $18, $18, $18
+ BYTE $0, $0, $0
+ BYTE $00
