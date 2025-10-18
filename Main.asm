@@ -25,6 +25,21 @@ COPY_LOOP
         LDA #$2F
         STA $07F8
 
+        ; set sprite #0 position and color
+        LDA #255
+        STA $D000
+
+        LDA #50
+        STA $D001
+
+        ; creates sprite #0
+        LDA #$00
+        STA $D027
+
+        LDA #$01
+        STA $D015
+
+
 
 ; do not write code past this line
 ; the following rts instruction is required to exit the program

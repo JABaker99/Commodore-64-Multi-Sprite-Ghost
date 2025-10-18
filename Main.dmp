@@ -12,42 +12,71 @@
 00012  0810             PROGRAM_START 
 00013  0810             ; START YOUR CODE HERE
 00014  0810             
-00015  0810             ; DO NOT WRITE CODE PAST THIS LINE
-00016  0810             ; THE FOLLOWING RTS INSTRUCTION IS REQUIRED TO EXIT THE PROGRAM
-00017  0810  60                    RTS
-00018  0811             
-00019  0811             ; PIXEL DATA FOR THE GHOST
-00020  0811             GHOST_DATA 
-00021  0811  00 00 00              BYTE $0, $0, $0
-00022  0814  01 FF 80              BYTE $1, $FF, $80
-00023  0817  07 FF E0              BYTE $7, $FF, $E0
-00024  081A  1F FF F8              BYTE $1F, $FF, $F8
-00025  081D  3F FF FC              BYTE $3F, $FF, $FC
-00026  0820  38 7E 1C              BYTE $38, $7E, $1C
-00027  0823  30 3C 0C              BYTE $30, $3C, $C
-00028  0826  30 3C 0C              BYTE $30, $3C, $C
-00029  0829  70 3C 0E              BYTE $70, $3C, $E
-00030  082C  78 7E 1E              BYTE $78, $7E, $1E
-00031  082F  7F FF FE              BYTE $7F, $FF, $FE
-00032  0832  7F FF FE              BYTE $7F, $FF, $FE
-00033  0835  7F FF FE              BYTE $7F, $FF, $FE
-00034  0838  7F FF FE              BYTE $7F, $FF, $FE
-00035  083B  7F FF FE              BYTE $7F, $FF, $FE
-00036  083E  7E 7E 7E              BYTE $7E, $7E, $7E
-00037  0841  7E 7E 7E              BYTE $7E, $7E, $7E
-00038  0844  3C 3C 3C              BYTE $3C, $3C, $3C
-00039  0847  3C 3C 3C              BYTE $3C, $3C, $3C
-00040  084A  18 18 18              BYTE $18, $18, $18
-00041  084D  00 00 00              BYTE $0, $0, $0
-00042  0850  00                    BYTE $00
-00043  0851             
+00015  0810                        ;COPY OF SPRITE DATA
+00016  0810  A2 00                 LDX #0
+00017  0812             COPY_LOOP
+00018  0812  BD 37 08              LDA GHOST_DATA,X
+00019  0815  9D C0 0B              STA $0BC0,X
+00020  0818  E8                    INX
+00021  0819  E0 40                 CPX #64
+00022  081B  D0 F5                 BNE COPY_LOOP
+00023  081D             
+00024  081D                        ; SET SPRITE POINTERS
+00025  081D  A9 2F                 LDA #$2F
+00026  081F  8D F8 07              STA $07F8
+00027  0822             
+00028  0822                        ; SET SPRITE #0 POSITION AND COLOR
+00029  0822  A9 FF                 LDA #255
+00030  0824  8D 00 D0              STA $D000
+00031  0827             
+00032  0827  A9 32                 LDA #50
+00033  0829  8D 01 D0              STA $D001
+00034  082C             
+00035  082C                        ; CREATES SPRITE #0
+00036  082C  A9 00                 LDA #$00
+00037  082E  8D 27 D0              STA $D027
+00038  0831             
+00039  0831  A9 01                 LDA #$01
+00040  0833  8D 15 D0              STA $D015
+00041  0836             
+00042  0836             
+00043  0836             
+00044  0836             ; DO NOT WRITE CODE PAST THIS LINE
+00045  0836             ; THE FOLLOWING RTS INSTRUCTION IS REQUIRED TO EXIT THE PROGRAM
+00046  0836  60                    RTS
+00047  0837             
+00048  0837             ; PIXEL DATA FOR THE GHOST
+00049  0837             GHOST_DATA 
+00050  0837  00 00 00              BYTE $0, $0, $0
+00051  083A  01 FF 80              BYTE $1, $FF, $80
+00052  083D  07 FF E0              BYTE $7, $FF, $E0
+00053  0840  1F FF F8              BYTE $1F, $FF, $F8
+00054  0843  3F FF FC              BYTE $3F, $FF, $FC
+00055  0846  38 7E 1C              BYTE $38, $7E, $1C
+00056  0849  30 3C 0C              BYTE $30, $3C, $C
+00057  084C  30 3C 0C              BYTE $30, $3C, $C
+00058  084F  70 3C 0E              BYTE $70, $3C, $E
+00059  0852  78 7E 1E              BYTE $78, $7E, $1E
+00060  0855  7F FF FE              BYTE $7F, $FF, $FE
+00061  0858  7F FF FE              BYTE $7F, $FF, $FE
+00062  085B  7F FF FE              BYTE $7F, $FF, $FE
+00063  085E  7F FF FE              BYTE $7F, $FF, $FE
+00064  0861  7F FF FE              BYTE $7F, $FF, $FE
+00065  0864  7E 7E 7E              BYTE $7E, $7E, $7E
+00066  0867  7E 7E 7E              BYTE $7E, $7E, $7E
+00067  086A  3C 3C 3C              BYTE $3C, $3C, $3C
+00068  086D  3C 3C 3C              BYTE $3C, $3C, $3C
+00069  0870  18 18 18              BYTE $18, $18, $18
+00070  0873  00 00 00              BYTE $0, $0, $0
+00071  0876  00                    BYTE $00
+00072  0877             
 
-******* 2 Label(s) *******
-GHOST_DATA = $0811 
+******* 3 Label(s) *******
+COPY_LOOP = $0812 
+GHOST_DATA = $0837 
 PROGRAM_START = $0810 
 
-******* 2 Unused label(s) *******
-GHOST_DATA
+******* 1 Unused label(s) *******
 PROGRAM_START
 
 ******* 1 Variable(s) *******

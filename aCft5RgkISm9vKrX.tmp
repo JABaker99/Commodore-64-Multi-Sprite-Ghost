@@ -14,6 +14,35 @@
 PROGRAM_START
 ; start your code here        
 
+        ;Copy of sprite data
+        ldx #0
+COPY_LOOP
+        lda GHOST_DATA,x
+        sta $0BC0,x
+        inx
+        cpx #64
+        bne COPY_LOOP
+
+        ; set sprite pointers
+        LDA #$2F
+        STA $07F8
+
+        ; set sprite #0 position and color
+        LDA #255
+        STA $D000
+
+        LDA #50
+        STA $D001
+
+        ; creates sprite #0
+        LDA #$00
+        STA $D027
+
+        LDA #$01
+        STA $D015
+
+
+
 ; do not write code past this line
 ; the following rts instruction is required to exit the program
         rts
