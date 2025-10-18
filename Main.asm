@@ -1,3 +1,10 @@
+; -----------------------------------------------------
+; Author: Jacob Baker
+; Date: 2025-10-16
+; Description: C64 Sprite Exercise – Ghosts diagonally from top-right to bottom-left
+; -----------------------------------------------------
+
+
 ; do not delete this code; it is required to run the program.
 ; 10 SYS (2064)
 
@@ -21,7 +28,7 @@ COPY_LOOP
         cpx #64
         bne COPY_LOOP
 
-        ; set sprite pointers for multiple sprites
+        ; Set sprite pointers for multiple sprites
         ldx #0
 POINTER_LOOP
         lda #$0BC0/64
@@ -30,7 +37,7 @@ POINTER_LOOP
         cpx #8
         bne POINTER_LOOP
 
-        ; assign colors to each sprite
+        ; Assign colors to each sprite
         ldx #0
 COLOR_LOOP
         lda COLORS,x
@@ -69,7 +76,7 @@ SetSpriteYLoop
         CPX #16
         BNE SetSpriteYLoop
 
-        ; === Enable all sprites ===
+        ; Enable all sprites
         LDA #%11111111
         STA $D015
 
@@ -85,7 +92,7 @@ SetSpriteYLoop
 ; the following rts instruction is required to exit the program
         rts
 
-; color data for the sprites
+; Color data for the sprites
 COLORS BYTE $00,$07,$06,$05,$04,$03,$02,$01
 
 ; pixel data for the ghost
