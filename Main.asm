@@ -50,6 +50,7 @@ SetSpriteXLoop
         SBC #30
         STA $FB
         INX
+        INX
         CPX #8
         BNE SetSpriteXLoop
 
@@ -63,6 +64,7 @@ SetSpriteYLoop
         CLC
         ADC #20
         STA $FC
+        INX
         INX
         CPX #8
         BNE SetSpriteYLoop
