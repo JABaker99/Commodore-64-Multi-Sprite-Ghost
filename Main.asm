@@ -30,18 +30,45 @@ POINTER_LOOP
         cpx #8
         bne POINTER_LOOP
 
-        ; set sprite #0 position and color
+        ; assign colors to each sprite
+        ldx #0
+COLOR_LOOP
+        lda COLORS,x
+        sta $D027,x
+        inx
+        cpx #8
+        bne COLOR_LOOP
+
+        ; Set sprite X positions (start at 255, move left by 20 each sprite)
         LDA #255
-        STA $D000
+        STA $FB
+        LDX #$00
+SetSpriteXLoop
+        LDA $FB
+        STA $D000,X
+        SEC
+        SBC #30
+        STA $FB
+        INX
+        CPX #8
+        BNE SetSpriteXLoop
 
+        ; Set sprite Y positions (start at 50, move down by 20 each sprite)
         LDA #50
-        STA $D001
+        STA $FC
+        LDX #$00
+SetSpriteYLoop
+        LDA $FC
+        STA $D001,X
+        CLC
+        ADC #20
+        STA $FC
+        INX
+        CPX #8
+        BNE SetSpriteYLoop
 
-        ; creates sprite #0
-        LDA #$00
-        STA $D027
-
-        LDA #$01
+        ; === Enable all sprites ===
+        LDA #%11111111
         STA $D015
 
         ; Swaps colors of background and the Ready text
@@ -55,6 +82,9 @@ POINTER_LOOP
 ; do not write code past this line
 ; the following rts instruction is required to exit the program
         rts
+
+; color data for the sprites
+COLORS BYTE $00,$07,$06,$05,$04,$03,$02,$01
 
 ; pixel data for the ghost
 GHOST_DATA
