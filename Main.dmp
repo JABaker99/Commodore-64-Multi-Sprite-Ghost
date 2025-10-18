@@ -15,7 +15,7 @@
 00015  0810                        ;COPY OF SPRITE DATA
 00016  0810  A2 00                 LDX #0
 00017  0812             COPY_LOOP
-00018  0812  BD 37 08              LDA GHOST_DATA,X
+00018  0812  BD 43 08              LDA GHOST_DATA,X
 00019  0815  9D C0 0B              STA $0BC0,X
 00020  0818  E8                    INX
 00021  0819  E0 40                 CPX #64
@@ -39,41 +39,47 @@
 00039  0831  A9 01                 LDA #$01
 00040  0833  8D 15 D0              STA $D015
 00041  0836             
-00042  0836             
-00043  0836             
-00044  0836             ; DO NOT WRITE CODE PAST THIS LINE
-00045  0836             ; THE FOLLOWING RTS INSTRUCTION IS REQUIRED TO EXIT THE PROGRAM
-00046  0836  60                    RTS
-00047  0837             
-00048  0837             ; PIXEL DATA FOR THE GHOST
-00049  0837             GHOST_DATA 
-00050  0837  00 00 00              BYTE $0, $0, $0
-00051  083A  01 FF 80              BYTE $1, $FF, $80
-00052  083D  07 FF E0              BYTE $7, $FF, $E0
-00053  0840  1F FF F8              BYTE $1F, $FF, $F8
-00054  0843  3F FF FC              BYTE $3F, $FF, $FC
-00055  0846  38 7E 1C              BYTE $38, $7E, $1C
-00056  0849  30 3C 0C              BYTE $30, $3C, $C
-00057  084C  30 3C 0C              BYTE $30, $3C, $C
-00058  084F  70 3C 0E              BYTE $70, $3C, $E
-00059  0852  78 7E 1E              BYTE $78, $7E, $1E
-00060  0855  7F FF FE              BYTE $7F, $FF, $FE
-00061  0858  7F FF FE              BYTE $7F, $FF, $FE
-00062  085B  7F FF FE              BYTE $7F, $FF, $FE
-00063  085E  7F FF FE              BYTE $7F, $FF, $FE
-00064  0861  7F FF FE              BYTE $7F, $FF, $FE
-00065  0864  7E 7E 7E              BYTE $7E, $7E, $7E
-00066  0867  7E 7E 7E              BYTE $7E, $7E, $7E
-00067  086A  3C 3C 3C              BYTE $3C, $3C, $3C
-00068  086D  3C 3C 3C              BYTE $3C, $3C, $3C
-00069  0870  18 18 18              BYTE $18, $18, $18
-00070  0873  00 00 00              BYTE $0, $0, $0
-00071  0876  00                    BYTE $00
-00072  0877             
+00042  0836                        ; SWAPS COLORS OF BACKGROUND AND THE READY TEXT
+00043  0836  AD 21 D0              LDA $D021
+00044  0839  8D 86 02              STA $0286
+00045  083C             
+00046  083C  AD 20 D0              LDA $D020
+00047  083F  8D 21 D0              STA $D021
+00048  0842             
+00049  0842             
+00050  0842             ; DO NOT WRITE CODE PAST THIS LINE
+00051  0842             ; THE FOLLOWING RTS INSTRUCTION IS REQUIRED TO EXIT THE PROGRAM
+00052  0842  60                    RTS
+00053  0843             
+00054  0843             ; PIXEL DATA FOR THE GHOST
+00055  0843             GHOST_DATA 
+00056  0843  00 00 00              BYTE $0, $0, $0
+00057  0846  01 FF 80              BYTE $1, $FF, $80
+00058  0849  07 FF E0              BYTE $7, $FF, $E0
+00059  084C  1F FF F8              BYTE $1F, $FF, $F8
+00060  084F  3F FF FC              BYTE $3F, $FF, $FC
+00061  0852  38 7E 1C              BYTE $38, $7E, $1C
+00062  0855  30 3C 0C              BYTE $30, $3C, $C
+00063  0858  30 3C 0C              BYTE $30, $3C, $C
+00064  085B  70 3C 0E              BYTE $70, $3C, $E
+00065  085E  78 7E 1E              BYTE $78, $7E, $1E
+00066  0861  7F FF FE              BYTE $7F, $FF, $FE
+00067  0864  7F FF FE              BYTE $7F, $FF, $FE
+00068  0867  7F FF FE              BYTE $7F, $FF, $FE
+00069  086A  7F FF FE              BYTE $7F, $FF, $FE
+00070  086D  7F FF FE              BYTE $7F, $FF, $FE
+00071  0870  7E 7E 7E              BYTE $7E, $7E, $7E
+00072  0873  7E 7E 7E              BYTE $7E, $7E, $7E
+00073  0876  3C 3C 3C              BYTE $3C, $3C, $3C
+00074  0879  3C 3C 3C              BYTE $3C, $3C, $3C
+00075  087C  18 18 18              BYTE $18, $18, $18
+00076  087F  00 00 00              BYTE $0, $0, $0
+00077  0882  00                    BYTE $00
+00078  0883             
 
 ******* 3 Label(s) *******
 COPY_LOOP = $0812 
-GHOST_DATA = $0837 
+GHOST_DATA = $0843 
 PROGRAM_START = $0810 
 
 ******* 1 Unused label(s) *******

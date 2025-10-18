@@ -39,6 +39,12 @@ COPY_LOOP
         LDA #$01
         STA $D015
 
+        ; Swaps colors of background and the Ready text
+        LDA $D021
+        STA $0286
+
+        LDA $D020
+        STA $D021
 
 
 ; do not write code past this line
