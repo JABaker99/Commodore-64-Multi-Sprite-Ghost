@@ -15,12 +15,12 @@
     <DiskDirectoryName />
     <StartPrg>zzzzzzzzzzzz.zzzzzzzzz</StartPrg>
     <Comments />
-    <Author />
-    <Email />
+    <Author>Jacob Baker</Author>
+    <Email>jb00645@my.westga.edu</Email>
     <AutoLaunchName>Project02.prg</AutoLaunchName>
     <NoSingleFileBuild>False</NoSingleFileBuild>
     <CreatedWithVersion>CBM prg Studio 4.6.0</CreatedWithVersion>
-    <HasGitRepo>False</HasGitRepo>
+    <HasGitRepo>True</HasGitRepo>
     <OutputBinDir />
     <GitIgnoreList />
     <UsingKickAssembler>False</UsingKickAssembler>
@@ -49,7 +49,6 @@
         <PostBuildCommands />
     </BuildEvents>
     <BuildList>
-        <FileName>n.asm</FileName>
         <FileName>Main.asm</FileName>
     </BuildList>
     <DetermineBuildOrder>0</DetermineBuildOrder>

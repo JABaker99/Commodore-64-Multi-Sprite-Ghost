@@ -22,7 +22,7 @@
 00022  0810                        ;COPY OF SPRITE DATA
 00023  0810  A2 00                 LDX #0
 00024  0812             COPY_LOOP
-00025  0812  BD 7C 08              LDA GHOST_DATA,X
+00025  0812  BD 7C 08              LDA SPRITE_DATA,X
 00026  0815  9D C0 0B              STA $0BC0,X
 00027  0818  E8                    INX
 00028  0819  E0 40                 CPX #64
@@ -96,40 +96,19 @@
 00096  0874  00 07 06   COLORS     BYTE $00,$07,$06,$05,$04,$03,$02,$01
 00097  087C             
 00098  087C             ; PIXEL DATA FOR THE GHOST
-00099  087C             GHOST_DATA 
-00100  087C  00 00 00              BYTE $0, $0, $0
-00101  087F  01 FF 80              BYTE $1, $FF, $80
-00102  0882  07 FF E0              BYTE $7, $FF, $E0
-00103  0885  1F FF F8              BYTE $1F, $FF, $F8
-00104  0888  3F FF FC              BYTE $3F, $FF, $FC
-00105  088B  38 7E 1C              BYTE $38, $7E, $1C
-00106  088E  30 3C 0C              BYTE $30, $3C, $C
-00107  0891  30 3C 0C              BYTE $30, $3C, $C
-00108  0894  70 3C 0E              BYTE $70, $3C, $E
-00109  0897  78 7E 1E              BYTE $78, $7E, $1E
-00110  089A  7F FF FE              BYTE $7F, $FF, $FE
-00111  089D  7F FF FE              BYTE $7F, $FF, $FE
-00112  08A0  7F FF FE              BYTE $7F, $FF, $FE
-00113  08A3  7F FF FE              BYTE $7F, $FF, $FE
-00114  08A6  7F FF FE              BYTE $7F, $FF, $FE
-00115  08A9  7E 7E 7E              BYTE $7E, $7E, $7E
-00116  08AC  7E 7E 7E              BYTE $7E, $7E, $7E
-00117  08AF  3C 3C 3C              BYTE $3C, $3C, $3C
-00118  08B2  3C 3C 3C              BYTE $3C, $3C, $3C
-00119  08B5  18 18 18              BYTE $18, $18, $18
-00120  08B8  00 00 00              BYTE $0, $0, $0
-00121  08BB  00                    BYTE $00
-00122  08BC             
+00099  087C             SPRITE_DATA 
+00100  087C                        INCBIN "SQUID.BIN"
+00101  08BC             
 
 ******* 8 Label(s) *******
 COLOR_LOOP = $082B 
 COLORS = $0874 
 COPY_LOOP = $0812 
-GHOST_DATA = $087C 
 POINTER_LOOP = $081F 
 PROGRAM_START = $0810 
 SetSpriteXLoop = $083C 
 SetSpriteYLoop = $0852 
+SPRITE_DATA = $087C 
 
 ******* 1 Unused label(s) *******
 PROGRAM_START

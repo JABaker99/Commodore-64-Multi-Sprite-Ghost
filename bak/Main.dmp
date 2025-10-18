@@ -1,0 +1,141 @@
+00001  0000             ; -----------------------------------------------------
+00002  0001             ; AUTHOR: JACOB BAKER
+00003  0001             ; DATE: 2025-10-16
+00004  0001             ; DESCRIPTION: C64 SPRITE EXERCISE – GHOSTS DIAGONALLY FROM TOP-RIGHT TO BOTTOM-LEFT
+00005  0001             ; -----------------------------------------------------
+00006  0001             
+00007  0001             
+00008  0001             ; DO NOT DELETE THIS CODE; IT IS REQUIRED TO RUN THE PROGRAM.
+00009  0001             ; 10 SYS (2064)
+00010  0001             
+00011  0001             *=$0801
+00012  0801             
+00013  0801  0E 08 0A              BYTE    $0E, $08, $0A, $00, $9E, $20, $28,  $32, $30, $36, $34, $29, $00, $00, $00
+00014  0810             
+00015  0810             
+00016  0810             
+00017  0810             ; PROGRAM ENTRANCE
+00018  0810             *=$0810
+00019  0810             PROGRAM_START 
+00020  0810             ; START YOUR CODE HERE
+00021  0810             
+00022  0810                        ;COPY OF SPRITE DATA
+00023  0810  A2 00                 LDX #0
+00024  0812             COPY_LOOP
+00025  0812  BD 7C 08              LDA GHOST_DATA,X
+00026  0815  9D C0 0B              STA $0BC0,X
+00027  0818  E8                    INX
+00028  0819  E0 40                 CPX #64
+00029  081B  D0 F5                 BNE COPY_LOOP
+00030  081D             
+00031  081D                        ; SET SPRITE POINTERS FOR MULTIPLE SPRITES
+00032  081D  A2 00                 LDX #0
+00033  081F             POINTER_LOOP 
+00034  081F  A9 2F                 LDA #$0BC0/64
+00035  0821  9D F8 07              STA $07F8,X
+00036  0824  E8                    INX
+00037  0825  E0 08                 CPX #8
+00038  0827  D0 F6                 BNE POINTER_LOOP
+00039  0829             
+00040  0829                        ; ASSIGN COLORS TO EACH SPRITE
+00041  0829  A2 00                 LDX #0
+00042  082B             COLOR_LOOP 
+00043  082B  BD 74 08              LDA COLORS,X
+00044  082E  9D 27 D0              STA $D027,X
+00045  0831  E8                    INX
+00046  0832  E0 08                 CPX #8
+00047  0834  D0 F5                 BNE COLOR_LOOP
+00048  0836             
+00049  0836                        ; SET SPRITE X POSITIONS (START AT 255, MOVE LEFT BY 20 EACH SPRITE)
+00050  0836  A9 FF                 LDA #255
+00051  0838  85 FB                 STA $FB
+00052  083A  A2 00                 LDX #$00
+00053  083C             SETSPRITEXLOOP 
+00054  083C  A5 FB                 LDA $FB
+00055  083E  9D 00 D0              STA $D000,X
+00056  0841  38                    SEC
+00057  0842  E9 1E                 SBC #30
+00058  0844  85 FB                 STA $FB
+00059  0846  E8                    INX
+00060  0847  E8                    INX
+00061  0848  E0 10                 CPX #16
+00062  084A  D0 F0                 BNE SETSPRITEXLOOP
+00063  084C             
+00064  084C                        ; SET SPRITE Y POSITIONS (START AT 50, MOVE DOWN BY 20 EACH SPRITE)
+00065  084C  A9 32                 LDA #50
+00066  084E  85 FC                 STA $FC
+00067  0850  A2 00                 LDX #$00
+00068  0852             SETSPRITEYLOOP 
+00069  0852  A5 FC                 LDA $FC
+00070  0854  9D 01 D0              STA $D001,X
+00071  0857  18                    CLC
+00072  0858  69 14                 ADC #20
+00073  085A  85 FC                 STA $FC
+00074  085C  E8                    INX
+00075  085D  E8                    INX
+00076  085E  E0 10                 CPX #16
+00077  0860  D0 F0                 BNE SETSPRITEYLOOP
+00078  0862             
+00079  0862                        ; ENABLE ALL SPRITES
+00080  0862  A9 FF                 LDA #%11111111
+00081  0864  8D 15 D0              STA $D015
+00082  0867             
+00083  0867                        ; SWAPS COLORS OF BACKGROUND AND THE READY TEXT
+00084  0867  AD 21 D0              LDA $D021
+00085  086A  8D 86 02              STA $0286
+00086  086D             
+00087  086D  AD 20 D0              LDA $D020
+00088  0870  8D 21 D0              STA $D021
+00089  0873             
+00090  0873             
+00091  0873             ; DO NOT WRITE CODE PAST THIS LINE
+00092  0873             ; THE FOLLOWING RTS INSTRUCTION IS REQUIRED TO EXIT THE PROGRAM
+00093  0873  60                    RTS
+00094  0874             
+00095  0874             ; COLOR DATA FOR THE SPRITES
+00096  0874  00 07 06   COLORS     BYTE $00,$07,$06,$05,$04,$03,$02,$01
+00097  087C             
+00098  087C             ; PIXEL DATA FOR THE GHOST
+00099  087C             GHOST_DATA 
+00100  087C  00 00 00              BYTE $0, $0, $0
+00101  087F  01 FF 80              BYTE $1, $FF, $80
+00102  0882  07 FF E0              BYTE $7, $FF, $E0
+00103  0885  1F FF F8              BYTE $1F, $FF, $F8
+00104  0888  3F FF FC              BYTE $3F, $FF, $FC
+00105  088B  38 7E 1C              BYTE $38, $7E, $1C
+00106  088E  30 3C 0C              BYTE $30, $3C, $C
+00107  0891  30 3C 0C              BYTE $30, $3C, $C
+00108  0894  70 3C 0E              BYTE $70, $3C, $E
+00109  0897  78 7E 1E              BYTE $78, $7E, $1E
+00110  089A  7F FF FE              BYTE $7F, $FF, $FE
+00111  089D  7F FF FE              BYTE $7F, $FF, $FE
+00112  08A0  7F FF FE              BYTE $7F, $FF, $FE
+00113  08A3  7F FF FE              BYTE $7F, $FF, $FE
+00114  08A6  7F FF FE              BYTE $7F, $FF, $FE
+00115  08A9  7E 7E 7E              BYTE $7E, $7E, $7E
+00116  08AC  7E 7E 7E              BYTE $7E, $7E, $7E
+00117  08AF  3C 3C 3C              BYTE $3C, $3C, $3C
+00118  08B2  3C 3C 3C              BYTE $3C, $3C, $3C
+00119  08B5  18 18 18              BYTE $18, $18, $18
+00120  08B8  00 00 00              BYTE $0, $0, $0
+00121  08BB  00                    BYTE $00
+00122  08BC             
+
+******* 8 Label(s) *******
+COLOR_LOOP = $082B 
+COLORS = $0874 
+COPY_LOOP = $0812 
+GHOST_DATA = $087C 
+POINTER_LOOP = $081F 
+PROGRAM_START = $0810 
+SetSpriteXLoop = $083C 
+SetSpriteYLoop = $0852 
+
+******* 1 Unused label(s) *******
+PROGRAM_START
+
+******* 1 Variable(s) *******
+tgt_c64  = $0001
+******* 1 Unused variables(s) *******
+tgt_c64
+

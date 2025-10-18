@@ -22,7 +22,7 @@ PROGRAM_START
         ;Copy of sprite data
         ldx #0
 COPY_LOOP
-        lda GHOST_DATA,x
+        lda SPRITE_DATA,x
         sta $0BC0,x
         inx
         cpx #64
@@ -46,7 +46,7 @@ COLOR_LOOP
         cpx #8
         bne COLOR_LOOP
 
-        ; Set sprite X positions (start at 255, move left by 20 each sprite)
+        ; Set sprite X positions (start at 255, move left by 30 each sprite)
         LDA #255
         STA $FB
         LDX #$00
@@ -95,27 +95,6 @@ SetSpriteYLoop
 ; Color data for the sprites
 COLORS BYTE $00,$07,$06,$05,$04,$03,$02,$01
 
-; pixel data for the ghost
-GHOST_DATA
- BYTE $0, $0, $0
- BYTE $1, $FF, $80
- BYTE $7, $FF, $E0
- BYTE $1F, $FF, $F8
- BYTE $3F, $FF, $FC
- BYTE $38, $7E, $1C
- BYTE $30, $3C, $C
- BYTE $30, $3C, $C
- BYTE $70, $3C, $E
- BYTE $78, $7E, $1E
- BYTE $7F, $FF, $FE
- BYTE $7F, $FF, $FE
- BYTE $7F, $FF, $FE
- BYTE $7F, $FF, $FE
- BYTE $7F, $FF, $FE
- BYTE $7E, $7E, $7E
- BYTE $7E, $7E, $7E
- BYTE $3C, $3C, $3C
- BYTE $3C, $3C, $3C
- BYTE $18, $18, $18
- BYTE $0, $0, $0
- BYTE $00
+; pixel data for the sprite
+SPRITE_DATA
+    incbin "squid.bin"
