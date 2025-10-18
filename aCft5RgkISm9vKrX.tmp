@@ -23,9 +23,14 @@ COPY_LOOP
         cpx #64
         bne COPY_LOOP
 
-        ; set sprite pointers
-        LDA #$2F
-        STA $07F8
+        ; set sprite pointers for multiple sprites
+        ldx #0
+POINTER_LOOP
+        lda #$0BC0/64
+        sta $07F8,x
+        inx
+        cpx #8
+        bne POINTER_LOOP
 
         ; set sprite #0 position and color
         LDA #255

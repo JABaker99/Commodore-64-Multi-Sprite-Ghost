@@ -15,71 +15,77 @@
 00015  0810                        ;COPY OF SPRITE DATA
 00016  0810  A2 00                 LDX #0
 00017  0812             COPY_LOOP
-00018  0812  BD 43 08              LDA GHOST_DATA,X
+00018  0812  BD 4A 08              LDA GHOST_DATA,X
 00019  0815  9D C0 0B              STA $0BC0,X
 00020  0818  E8                    INX
 00021  0819  E0 40                 CPX #64
 00022  081B  D0 F5                 BNE COPY_LOOP
 00023  081D             
-00024  081D                        ; SET SPRITE POINTERS
-00025  081D  A9 2F                 LDA #$2F
-00026  081F  8D F8 07              STA $07F8
-00027  0822             
-00028  0822                        ; SET SPRITE #0 POSITION AND COLOR
-00029  0822  A9 FF                 LDA #255
-00030  0824  8D 00 D0              STA $D000
-00031  0827             
-00032  0827  A9 32                 LDA #50
-00033  0829  8D 01 D0              STA $D001
-00034  082C             
-00035  082C                        ; CREATES SPRITE #0
-00036  082C  A9 00                 LDA #$00
-00037  082E  8D 27 D0              STA $D027
-00038  0831             
-00039  0831  A9 01                 LDA #$01
-00040  0833  8D 15 D0              STA $D015
-00041  0836             
-00042  0836                        ; SWAPS COLORS OF BACKGROUND AND THE READY TEXT
-00043  0836  AD 21 D0              LDA $D021
-00044  0839  8D 86 02              STA $0286
-00045  083C             
-00046  083C  AD 20 D0              LDA $D020
-00047  083F  8D 21 D0              STA $D021
-00048  0842             
-00049  0842             
-00050  0842             ; DO NOT WRITE CODE PAST THIS LINE
-00051  0842             ; THE FOLLOWING RTS INSTRUCTION IS REQUIRED TO EXIT THE PROGRAM
-00052  0842  60                    RTS
-00053  0843             
-00054  0843             ; PIXEL DATA FOR THE GHOST
-00055  0843             GHOST_DATA 
-00056  0843  00 00 00              BYTE $0, $0, $0
-00057  0846  01 FF 80              BYTE $1, $FF, $80
-00058  0849  07 FF E0              BYTE $7, $FF, $E0
-00059  084C  1F FF F8              BYTE $1F, $FF, $F8
-00060  084F  3F FF FC              BYTE $3F, $FF, $FC
-00061  0852  38 7E 1C              BYTE $38, $7E, $1C
-00062  0855  30 3C 0C              BYTE $30, $3C, $C
-00063  0858  30 3C 0C              BYTE $30, $3C, $C
-00064  085B  70 3C 0E              BYTE $70, $3C, $E
-00065  085E  78 7E 1E              BYTE $78, $7E, $1E
-00066  0861  7F FF FE              BYTE $7F, $FF, $FE
-00067  0864  7F FF FE              BYTE $7F, $FF, $FE
-00068  0867  7F FF FE              BYTE $7F, $FF, $FE
-00069  086A  7F FF FE              BYTE $7F, $FF, $FE
-00070  086D  7F FF FE              BYTE $7F, $FF, $FE
-00071  0870  7E 7E 7E              BYTE $7E, $7E, $7E
-00072  0873  7E 7E 7E              BYTE $7E, $7E, $7E
-00073  0876  3C 3C 3C              BYTE $3C, $3C, $3C
-00074  0879  3C 3C 3C              BYTE $3C, $3C, $3C
-00075  087C  18 18 18              BYTE $18, $18, $18
-00076  087F  00 00 00              BYTE $0, $0, $0
-00077  0882  00                    BYTE $00
-00078  0883             
+00024  081D                        ; SET SPRITE POINTERS FOR MULTIPLE SPRITES
+00025  081D  A2 00                 LDX #0
+00026  081F             POINTER_LOOP 
+00027  081F  A9 2F                 LDA #$0BC0/64
+00028  0821  9D F8 07              STA $07F8,X
+00029  0824  E8                    INX
+00030  0825  E0 08                 CPX #8
+00031  0827  D0 F6                 BNE POINTER_LOOP
+00032  0829             
+00033  0829                        ; SET SPRITE #0 POSITION AND COLOR
+00034  0829  A9 FF                 LDA #255
+00035  082B  8D 00 D0              STA $D000
+00036  082E             
+00037  082E  A9 32                 LDA #50
+00038  0830  8D 01 D0              STA $D001
+00039  0833             
+00040  0833                        ; CREATES SPRITE #0
+00041  0833  A9 00                 LDA #$00
+00042  0835  8D 27 D0              STA $D027
+00043  0838             
+00044  0838  A9 01                 LDA #$01
+00045  083A  8D 15 D0              STA $D015
+00046  083D             
+00047  083D                        ; SWAPS COLORS OF BACKGROUND AND THE READY TEXT
+00048  083D  AD 21 D0              LDA $D021
+00049  0840  8D 86 02              STA $0286
+00050  0843             
+00051  0843  AD 20 D0              LDA $D020
+00052  0846  8D 21 D0              STA $D021
+00053  0849             
+00054  0849             
+00055  0849             ; DO NOT WRITE CODE PAST THIS LINE
+00056  0849             ; THE FOLLOWING RTS INSTRUCTION IS REQUIRED TO EXIT THE PROGRAM
+00057  0849  60                    RTS
+00058  084A             
+00059  084A             ; PIXEL DATA FOR THE GHOST
+00060  084A             GHOST_DATA 
+00061  084A  00 00 00              BYTE $0, $0, $0
+00062  084D  01 FF 80              BYTE $1, $FF, $80
+00063  0850  07 FF E0              BYTE $7, $FF, $E0
+00064  0853  1F FF F8              BYTE $1F, $FF, $F8
+00065  0856  3F FF FC              BYTE $3F, $FF, $FC
+00066  0859  38 7E 1C              BYTE $38, $7E, $1C
+00067  085C  30 3C 0C              BYTE $30, $3C, $C
+00068  085F  30 3C 0C              BYTE $30, $3C, $C
+00069  0862  70 3C 0E              BYTE $70, $3C, $E
+00070  0865  78 7E 1E              BYTE $78, $7E, $1E
+00071  0868  7F FF FE              BYTE $7F, $FF, $FE
+00072  086B  7F FF FE              BYTE $7F, $FF, $FE
+00073  086E  7F FF FE              BYTE $7F, $FF, $FE
+00074  0871  7F FF FE              BYTE $7F, $FF, $FE
+00075  0874  7F FF FE              BYTE $7F, $FF, $FE
+00076  0877  7E 7E 7E              BYTE $7E, $7E, $7E
+00077  087A  7E 7E 7E              BYTE $7E, $7E, $7E
+00078  087D  3C 3C 3C              BYTE $3C, $3C, $3C
+00079  0880  3C 3C 3C              BYTE $3C, $3C, $3C
+00080  0883  18 18 18              BYTE $18, $18, $18
+00081  0886  00 00 00              BYTE $0, $0, $0
+00082  0889  00                    BYTE $00
+00083  088A             
 
-******* 3 Label(s) *******
+******* 4 Label(s) *******
 COPY_LOOP = $0812 
-GHOST_DATA = $0843 
+GHOST_DATA = $084A 
+POINTER_LOOP = $081F 
 PROGRAM_START = $0810 
 
 ******* 1 Unused label(s) *******
